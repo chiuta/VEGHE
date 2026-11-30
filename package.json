@@ -1,0 +1,30 @@
+{
+  "name": "veghe",
+  "version": "1.3.4",
+  "description": "VEGHE – raportarea observațiilor ASFAN (site GitHub Pages + aplicații Android/iOS)",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "serve": "node scripts/serve.mjs",
+    "check": "node scripts/check.mjs",
+    "assets": "capacitor-assets generate --android --ios --iconBackgroundColor '#030a1c' --splashBackgroundColor '#030a1c'",
+    "native:android": "node scripts/prepare-native.mjs android",
+    "native:ios": "node scripts/prepare-native.mjs ios"
+  },
+  "dependencies": {
+    "@capacitor/android": "^9.0.0",
+    "@capacitor/core": "^9.0.0",
+    "@capacitor/filesystem": "^8.1.6",
+    "@capacitor/ios": "^9.0.0",
+    "@capacitor/share": "^8.0.3"
+  },
+  "devDependencies": {
+    "@capacitor/assets": "^4.0.0",
+    "@capacitor/cli": "^9.0.0",
+    "axe-core": "^4.14.1"
+  }
+}

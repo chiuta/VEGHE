@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#030a1c">
+<meta name="color-scheme" content="dark">
+<title>VEGHE – raportează observații ASFAN</title>
+<meta name="description" content="VEGHE: aplicație gratuită, open source și fără urmărire pentru raportarea observațiilor ASFAN-România.">
+<link rel="icon" href="icon-192.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main" data-i18n="skip">Sari la conținut</a>
+<header class="top">
+  <div class="wrap bar">
+    <a class="brand" href="#top" id="top"><img src="icon-192.png" alt="" width="36" height="36"><span>VEGHE</span></a>
+    <nav aria-label="Navigare" class="menu">
+      <a href="#ce-este" data-i18n="n_what">Ce este</a>
+      <a href="#cum" data-i18n="n_how">Cum funcționează</a>
+      <a href="#descarca" data-i18n="n_get">Descarcă</a>
+      <a href="#confidentialitate" data-i18n="n_priv">Confidențialitate</a>
+      <a href="#contact" data-i18n="n_contact">Contact ASFAN</a>
+    </nav>
+    <label class="lang"><span class="sr" data-i18n="lang">Limba</span>
+      <select id="lang">
+        <option value="ro">Română</option><option value="en">English</option><option value="fr">Français</option><option value="it">Italiano</option>
+        <option value="es">Español</option><option value="pt">Português</option><option value="de">Deutsch</option><option value="hu">Magyar</option>
+      </select></label>
+  </div>
+</header>
+<main id="main">
+  <section class="hero wrap">
+    <h1>VEGHE</h1>
+    <p class="lead" data-i18n="lead">Aplicație gratuită, open source și fără urmărire pentru raportarea observațiilor de fenomene aerospațiale neidentificate către ASFAN-România.</p>
+    <p class="cta"><a class="btn" href="app/" data-i18n="open">Deschide aplicația web</a> <a class="btn alt" href="https://github.com/chiuta/VEGHE/releases/latest" rel="noopener" data-i18n="apk">Android / iOS</a></p>
+  </section>
+
+  <section class="wrap" id="ce-este" aria-labelledby="h-what">
+    <h2 id="h-what" data-i18n="n_what">Ce este</h2>
+    <p data-i18n="what">VEGHE te ajută să notezi corect o observație pe loc: data, ora, locul, durata, direcția, descrierea și fotografiile. Câmpurile urmează formatul registrului ASFAN, iar raportul poate fi trimis prin e-mail, partajat sau exportat ca fișier CSV/JSON/HTML.</p>
+    <ul class="feat">
+      <li data-i18n="f1">Funcționează fără internet, pe telefon sau în browser.</li><li data-i18n="f2">Fără cont, fără reclame, fără urmărire.</li><li data-i18n="f3">GPS, busolă și poziția Soarelui/Lunii calculate local.</li><li data-i18n="f4">Fotografii cu metadatele (EXIF/GPS) eliminate automat.</li><li data-i18n="f5">Export și import în formatul bazei de date ASFAN.</li><li data-i18n="f6">8 limbi: română, engleză, franceză, italiană, spaniolă, portugheză, germană, maghiară.</li>
+    </ul>
+  </section>
+
+  <section class="wrap" id="cum" aria-labelledby="h-how">
+    <h2 id="h-how" data-i18n="n_how">Cum funcționează</h2>
+    <ol class="steps">
+      <li><strong data-i18n="s1h">Notează</strong><span data-i18n="s1">Completează formularul pe loc: ce ai văzut, cât a durat, în ce direcție, în ce condiții.</span></li>
+      <li><strong data-i18n="s2h">Verifică</strong><span data-i18n="s2">Aplicația semnalează valorile imposibile și păstrează ciorna dacă ești întrerupt.</span></li>
+      <li><strong data-i18n="s3h">Trimite</strong><span data-i18n="s3">Trimite raportul către ASFAN prin e-mail sau partajează fișierele. Tu decizi dacă și când.</span></li>
+    </ol>
+  </section>
+
+  <section class="wrap" id="descarca" aria-labelledby="h-get">
+    <h2 id="h-get" data-i18n="n_get">Descarcă</h2>
+    <div class="cards">
+      <article><h3 data-i18n="g1h">Aplicația web</h3><p data-i18n="g1">Rulează în orice browser modern și poate fi instalată pe ecranul principal.</p><a class="btn" href="app/" data-i18n="open">Deschide aplicația web</a></article>
+      <article><h3 data-i18n="g2h">Android și iOS</h3><p data-i18n="g2">Pachetele APK și IPA se publică în secțiunea Releases (iOS: fișier nesemnat, pentru instalare proprie).</p><a class="btn alt" href="https://github.com/chiuta/VEGHE/releases/latest" rel="noopener" data-i18n="rel">Descarcă din Releases</a></article>
+      <article><h3 data-i18n="g3h">Cod sursă</h3><p data-i18n="g3">Proiect deschis, auditabil, sub licență liberă.</p><a class="btn alt" href="https://github.com/chiuta/VEGHE" rel="noopener" data-i18n="src">Cod pe GitHub</a></article>
+    </div>
+  </section>
+
+  <section class="wrap" id="confidentialitate" aria-labelledby="h-priv">
+    <h2 id="h-priv" data-i18n="n_priv">Confidențialitate</h2>
+    <p data-i18n="p1">Rapoartele rămân pe dispozitivul tău până când alegi să le trimiți. Site-ul nu folosește cookie-uri, conturi sau instrumente de analiză; singura informație păstrată local este limba aleasă.</p>
+    <p data-i18n="p2">Poți raporta anonim: ASFAN publică, implicit, doar inițiale și nu publică datele de contact ale martorilor fără acord.</p>
+    <p class="note" data-i18n="p3">VEGHE este un instrument de raportare. Rapoartele sunt relatări ale martorilor, nu fenomene validate.</p>
+  </section>
+
+  <section class="wrap" id="contact" aria-labelledby="h-contact">
+    <h2 id="h-contact" data-i18n="n_contact">Contact ASFAN</h2>
+    <p data-i18n="c1">Pentru rapoarte, întrebări și solicitări privind datele personale (subiect „[GDPR]”) scrie ASFAN-România:</p>
+    <ul class="links">
+      <li><span data-i18n="c_mail">E-mail</span>: <a href="mailto:asfanufo@yahoo.com">asfanufo@yahoo.com</a></li>
+      <li><span data-i18n="c_site">Site ASFAN</span>: <a href="https://site.asfan.online" rel="noopener">site.asfan.online</a></li>
+      <li><span data-i18n="c_rep">Raportare online</span>: <a href="https://raportare.asfan.online" rel="noopener">raportare.asfan.online</a></li>
+      <li><span data-i18n="c_arch">Arhivă, hartă, bibliotecă</span>: <a href="https://arhiva.asfan.online" rel="noopener">arhiva.asfan.online</a> · <a href="https://harta.asfan.online" rel="noopener">harta.asfan.online</a> · <a href="https://biblioteca.asfan.online" rel="noopener">biblioteca.asfan.online</a></li>
+      <li><span data-i18n="c_addr">Adresă (pentru ASFAN)</span>: Observatorul Astronomic „Amiral Vasile Urseanu”, Bd. Lascăr Catargiu 21, 010662 București</li>
+    </ul>
+  </section>
+</main>
+<footer class="foot"><div class="wrap"><p data-i18n="foot">VEGHE – proiect open source și trade-free. Pagină HTML statică, fără trackere. Nu reprezintă o poziție oficială a vreunei instituții publice.</p></div></footer>
+<script src="site.js"></script>
+</body>
+</html>

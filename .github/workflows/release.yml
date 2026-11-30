@@ -1,0 +1,92 @@
+name: Aplicații (APK + IPA)
+# Rulează manual (Actions → Run workflow) sau la crearea unui tag v*  (ex. v1.2.0).
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  android:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 45
+    env:
+      HAS_KEY: ${{ secrets.ANDROID_KEYSTORE_BASE64 != '' }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: node, cache: npm }
+      - uses: actions/setup-java@v5
+        with: { distribution: temurin, java-version: '21' }
+      - uses: android-actions/setup-android@v3
+      - run: npm ci
+      - run: node scripts/check.mjs
+      - run: npx cap add android
+      - run: npm run assets
+      - run: node scripts/prepare-native.mjs android
+      - run: npx cap sync android
+      - name: Build APK (debug)
+        working-directory: android
+        run: ./gradlew --no-daemon assembleDebug
+      # Cheie proprie (opțional): secretele ANDROID_KEYSTORE_BASE64, ANDROID_KEYSTORE_PASSWORD, ANDROID_KEY_ALIAS, ANDROID_KEY_PASSWORD
+      - name: Build APK semnat (dacă există cheie)
+        if: ${{ env.HAS_KEY == 'true' }}
+        env:
+          KS: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          KSP: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          KP: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          KA: ${{ secrets.ANDROID_KEY_ALIAS }}
+        working-directory: android
+        run: |
+          set -euo pipefail
+          printf '%s' "$KS" | base64 -d > "$RUNNER_TEMP/veghe.keystore"
+          ./gradlew --no-daemon assembleRelease
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          "$BT/zipalign" -p -f 4 app/build/outputs/apk/release/app-release-unsigned.apk "$RUNNER_TEMP/aligned.apk"
+          "$BT/apksigner" sign --ks "$RUNNER_TEMP/veghe.keystore" --ks-pass env:KSP --ks-key-alias "$KA" --key-pass env:KP \
+            --out app/build/outputs/apk/release/VEGHE-release-signed.apk "$RUNNER_TEMP/aligned.apk"
+          rm -f "$RUNNER_TEMP/veghe.keystore"
+      - run: |
+          mkdir -p dist
+          cp android/app/build/outputs/apk/debug/app-debug.apk dist/VEGHE-android.apk
+          if [ -f android/app/build/outputs/apk/release/VEGHE-release-signed.apk ]; then cp android/app/build/outputs/apk/release/VEGHE-release-signed.apk dist/VEGHE-android-signed.apk; fi
+      - uses: actions/upload-artifact@v4
+        with: { name: VEGHE-android, path: dist/*.apk }
+
+  ios:
+    runs-on: macos-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - uses: maxim-lobanov/setup-xcode@v1
+        with: { xcode-version: latest-stable }
+      - uses: actions/setup-node@v5
+        with: { node-version: node, cache: npm }
+      - run: npm ci
+      - run: npx cap add ios
+      - run: npm run assets
+      - run: node scripts/prepare-native.mjs ios
+      - run: npx cap sync ios
+      - name: Build (fără semnare) și împachetare IPA
+        run: |
+          set -euo pipefail
+          xcodebuild -project ios/App/App.xcodeproj -scheme App -configuration Release \
+            -sdk iphoneos -destination 'generic/platform=iOS' \
+            -derivedDataPath build CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+          mkdir -p dist/Payload
+          cp -R build/Build/Products/Release-iphoneos/App.app dist/Payload/
+          (cd dist && zip -qry VEGHE-ios-unsigned.ipa Payload && rm -rf Payload)
+      - uses: actions/upload-artifact@v4
+        with: { name: VEGHE-ios-unsigned, path: dist/*.ipa }
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: [android, ios]
+    runs-on: ubuntu-26.04
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with: { path: out, merge-multiple: true }
+      - uses: softprops/action-gh-release@v2
+        with: { files: out/*, generate_release_notes: true }

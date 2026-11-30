@@ -1,0 +1,8 @@
+{
+  "appId": "ro.asfan.veghe",
+  "appName": "VEGHE",
+  "webDir": "www",
+  "backgroundColor": "#030a1c",
+  "android": { "allowMixedContent": false },
+  "ios": { "contentInset": "always" }
+}

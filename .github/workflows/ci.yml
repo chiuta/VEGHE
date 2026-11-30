@@ -1,0 +1,23 @@
+name: CI (verificări + teste)
+on:
+  push:
+    branches: ['**']
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-26.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: node, cache: npm }
+      - uses: actions/setup-python@v6
+        with: { python-version: '3.x' }
+      - run: npm ci
+      - run: node scripts/check.mjs
+      - run: pip install playwright pillow pyyaml && python -m playwright install --with-deps chromium
+      - run: python tests/e2e.py
+      - run: python tests/adversarial.py
+      - run: python tests/site.py

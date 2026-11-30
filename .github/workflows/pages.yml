@@ -1,0 +1,31 @@
+name: Site (GitHub Pages)
+on:
+  push:
+    branches: [main]
+    paths: ['www/**', 'site/**', '.github/workflows/pages.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+concurrency: { group: pages, cancel-in-progress: true }
+jobs:
+  deploy:
+    runs-on: ubuntu-26.04
+    environment: { name: github-pages, url: '${{ steps.d.outputs.page_url }}' }
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with: { node-version: node }
+      - run: node scripts/check.mjs
+      - name: Asamblare site (prezentare la radacina, aplicatia in /app/)
+        run: |
+          mkdir -p _site/app
+          cp -r site/. _site/
+          cp -r www/. _site/app/
+          touch _site/.nojekyll
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v4
+        with: { path: _site }
+      - id: d
+        uses: actions/deploy-pages@v4

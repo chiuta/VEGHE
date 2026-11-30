@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="ro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; connect-src 'self' https:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#030a1c">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="VEGHE">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="style.css">
+<title>VEGHE – ASFAN</title>
+</head>
+<body>
+<header class="top">
+  <div class="brand"><img src="icons/icon-192.png" alt="" width="36" height="36"><div><h1>VEGHE</h1><small data-i18n="tag"></small></div></div>
+  <nav id="nav" aria-label="Meniu">
+    <button data-tab="new" class="on" data-i18n="n_new"></button>
+    <button data-tab="list" data-i18n="n_list"></button>
+    <button data-tab="guide" data-i18n="n_guide"></button>
+    <button data-tab="set" data-i18n="n_set"></button>
+  </nav>
+</header>
+
+<main>
+<!-- ============ RAPORT NOU ============ -->
+<section id="tab-new" class="tab on">
+<form id="f" autocomplete="off" novalidate>
+  <div class="row"><button type="button" id="b-newrep" class="ghost" data-i18n="b_new"></button></div>
+  <fieldset><legend data-i18n="s_when"></legend>
+    <div class="row">
+      <label><span data-i18n="f_date"></span><input type="date" name="date" required></label>
+      <label><span data-i18n="f_time"></span><input type="time" name="time"></label>
+    </div>
+    <label><span data-i18n="f_dprec"></span><select name="dprec" data-opts="dp_d,dp_m,dp_y"></select></label>
+    <label><span data-i18n="f_tnote"></span><input type="text" name="tnote" data-ph="f_tnote_ph"></label>
+    <div class="row">
+      <label><span data-i18n="f_dur"></span><input type="number" name="dur" min="0" step="0.5" inputmode="decimal"></label>
+      <label><span>&nbsp;</span><select name="durU" data-aria="f_dur" data-opts="u_s,u_m,u_h"></select></label>
+      <button type="button" id="b-now" class="ghost" data-i18n="f_now"></button>
+    </div>
+    <p class="hint" id="astro"></p>
+  </fieldset>
+
+  <fieldset><legend data-i18n="s_where"></legend>
+    <button type="button" id="b-gps" class="ghost" data-i18n="f_gps"></button>
+    <p class="hint" id="gps-msg"></p>
+    <div class="row">
+      <label><span data-i18n="f_lat"></span><input type="number" name="lat" step="any" inputmode="decimal"></label>
+      <label><span data-i18n="f_lon"></span><input type="number" name="lon" step="any" inputmode="decimal"></label>
+    </div>
+    <div class="row">
+      <label><span data-i18n="f_cty"></span><input type="text" name="cty" list="counties" autocomplete="off"></label>
+      <label><span data-i18n="f_ctry"></span><input type="text" name="country"></label>
+    </div>
+    <datalist id="counties"></datalist>
+    <label><span data-i18n="f_place"></span><input type="text" name="place" data-ph="f_place_ph"></label>
+    <label><span data-i18n="f_env"></span><input type="text" name="placeMore"></label>
+    <label><span data-i18n="f_envt"></span><select name="env" data-opts="e_city,e_vil,e_for,e_mnt,e_sea,e_veh"></select></label>
+  </fieldset>
+
+  <fieldset><legend data-i18n="s_what"></legend>
+    <label><span data-i18n="f_otype"></span><select name="otype" data-opts="ot_air,ot_gnd,ot_close,ot_oth"></select></label>
+    <label><span data-i18n="f_cat"></span><select name="cat" data-opts="o_point,o_disc,o_tri,o_cig,o_sph,o_fire,o_form,o_oth"></select></label>
+    <div class="row">
+      <label><span data-i18n="f_cnt"></span><input type="number" name="cnt" min="1" value="1" inputmode="numeric"></label>
+      <label><span data-i18n="f_col"></span><select name="col" data-opts="c_white,c_red,c_orange,c_yellow,c_green,c_blue,c_multi,c_other"></select></label>
+    </div>
+    <div class="row">
+      <label><span data-i18n="f_bri"></span><select name="bri" data-opts="b1,b2,b3,b4"></select></label>
+      <label><span data-i18n="f_snd"></span><select name="snd" data-opts="sn0,sn1,sn2,sn3"></select></label>
+    </div>
+    <label><span data-i18n="f_size"></span><select name="size" data-opts="z0,z1,z2,z3,z4"></select></label>
+    <div class="group"><span class="lbl" data-i18n="f_mot"></span><div class="chips" id="mot" data-opts="mo_hover,mo_line,mo_zig,mo_acc,mo_rot,mo_van,mo_split"></div></div>
+
+    <div class="aim">
+      <b data-i18n="f_aim"></b>
+      <div class="dial"><span id="aim-az">—</span><small>° az</small> <span id="aim-el">—</span><small>° el</small></div>
+      <div class="row"><button type="button" id="b-aim" class="ghost" data-i18n="f_aim_on"></button></div>
+      <div class="row"><button type="button" id="b-caps" class="ghost" data-i18n="f_cap_s"></button><button type="button" id="b-cape" class="ghost" data-i18n="f_cap_e"></button></div>
+      <p class="hint" data-i18n="f_aim_h"></p>
+    </div>
+    <div class="row">
+      <label><span data-i18n="f_azs"></span><input type="number" name="azs" min="0" max="360" step="1" inputmode="numeric"></label>
+      <label><span data-i18n="f_els"></span><input type="number" name="els" min="-90" max="90" step="1" inputmode="numeric"></label>
+    </div>
+    <div class="row">
+      <label><span data-i18n="f_aze"></span><input type="number" name="aze" min="0" max="360" step="1" inputmode="numeric"></label>
+      <label><span data-i18n="f_ele"></span><input type="number" name="ele" min="-90" max="90" step="1" inputmode="numeric"></label>
+    </div>
+    <label><span data-i18n="f_desc"></span><textarea name="desc" rows="6" data-ph="f_desc_ph" required></textarea></label>
+    <label><span data-i18n="f_desc2"></span><textarea name="desc2" rows="3"></textarea></label>
+  </fieldset>
+
+  <fieldset><legend data-i18n="s_cond"></legend>
+    <label><span data-i18n="f_wea"></span><select name="wea" data-opts="w_clear,w_part,w_over,w_fog,w_rain"></select></label>
+    <label><span data-i18n="f_act"></span><input type="text" name="act"></label>
+    <label><span data-i18n="f_pos"></span><input type="text" name="pos"></label>
+    <label><span data-i18n="f_uniq"></span><select name="uniq" data-opts="un_first,un_before,un_often,sn3"></select></label>
+    <label><span data-i18n="f_opin"></span><textarea name="opin" rows="2"></textarea></label>
+    <label><span data-i18n="f_eff"></span><textarea name="eff" rows="2"></textarea></label>
+    <label><span data-i18n="f_repto"></span><input type="text" name="repto"></label>
+    <label><span data-i18n="f_more"></span><textarea name="more" rows="2"></textarea></label>
+  </fieldset>
+
+  <fieldset><legend data-i18n="s_wit"></legend>
+    <div class="row">
+      <label><span data-i18n="f_lname"></span><input type="text" name="lname" autocomplete="family-name"></label>
+      <label><span data-i18n="f_fname"></span><input type="text" name="fname" autocomplete="given-name"></label>
+    </div>
+    <label><span data-i18n="f_alias"></span><input type="text" name="alias"></label>
+    <label class="chk"><input type="checkbox" name="anon"><span data-i18n="f_anon"></span></label>
+    <div class="row">
+      <label><span data-i18n="f_mail"></span><input type="email" name="mail" autocomplete="email" inputmode="email"></label>
+      <label><span data-i18n="f_tel"></span><input type="tel" name="tel" autocomplete="tel" inputmode="tel"></label>
+    </div>
+    <label><span data-i18n="f_addr"></span><input type="text" name="addr" autocomplete="street-address"></label>
+    <div class="row">
+      <label><span data-i18n="f_age"></span><input type="number" name="age" min="1" max="120" inputmode="numeric"></label>
+      <label><span data-i18n="f_wc"></span><input type="number" name="wc" min="1" value="1" inputmode="numeric"></label>
+    </div>
+    <label><span data-i18n="f_job"></span><input type="text" name="job"></label>
+    <label><span data-i18n="f_edu"></span><input type="text" name="edu"></label>
+    <label><span data-i18n="f_others"></span><textarea name="others" rows="2"></textarea></label>
+    <label><span data-i18n="f_others_d"></span><textarea name="othersD" rows="2"></textarea></label>
+    <label class="chk"><input type="checkbox" name="cons"><span data-i18n="f_cons"></span></label>
+  </fieldset>
+
+  <fieldset><legend data-i18n="s_ev"></legend>
+    <label class="btn ghost"><span data-i18n="f_addph"></span><input type="file" id="ph" accept="image/*" multiple hidden></label>
+    <div id="thumbs" class="thumbs"></div>
+    <div class="group"><span class="lbl" data-i18n="f_mm"></span><div class="chips" id="mm" data-opts="mm_photo,mm_video,mm_audio,mm_draw"></div></div>
+  </fieldset>
+
+  <fieldset><legend data-i18n="s_exp"></legend>
+    <div class="chips" id="exp" data-opts="ex_air,ex_star,ex_sat,ex_dro,ex_bal,ex_met,ex_ref,ex_none"></div>
+    <label><span data-i18n="f_notes"></span><textarea name="notes" rows="3"></textarea></label>
+  </fieldset>
+
+  <div class="sticky">
+    <p id="msg" class="msg" role="status"></p>
+    <button type="submit" class="primary" data-i18n="b_save"></button>
+  </div>
+</form>
+</section>
+
+<!-- ============ LISTA ============ -->
+<section id="tab-list" class="tab">
+  <div class="row tools">
+    <button class="ghost" id="b-asfan" data-i18n="a_asfan"></button>
+    <label class="btn ghost"><span data-i18n="a_import"></span><input type="file" id="imp" accept=".json,.csv,application/json,text/csv" hidden></label>
+  </div>
+  <div id="list"></div>
+</section>
+
+<!-- ============ GHID ============ -->
+<section id="tab-guide" class="tab">
+  <h2 data-i18n="g_t"></h2>
+  <ol class="guide"><li data-i18n="g1"></li><li data-i18n="g2"></li><li data-i18n="g3"></li><li data-i18n="g4"></li><li data-i18n="g5"></li><li data-i18n="g6"></li></ol>
+  <p class="hint" data-i18n="p1"></p>
+</section>
+
+<!-- ============ SETARI ============ -->
+<section id="tab-set" class="tab">
+  <label><span data-i18n="st_lang"></span><select id="lang"></select></label>
+  <label><span data-i18n="st_mail"></span><input type="email" id="set-mail" inputmode="email"></label>
+  <label><span data-i18n="st_url"></span><input type="url" id="set-url" inputmode="url"></label>
+  <label><span data-i18n="st_prec"></span><select id="set-prec" data-opts="st_p0,st_p2,st_p1"></select></label>
+  <h2 data-i18n="st_about"></h2>
+  <p data-i18n="st_about_t"></p>
+  <button type="button" id="b-wipe" class="danger" data-i18n="a_wipe"></button>
+  <p class="hint"><a id="site" href="https://site.asfan.online" target="_blank" rel="noopener">site.asfan.online</a> · <a href="https://raportare.asfan.online" target="_blank" rel="noopener">raportare</a> · <a href="https://arhiva.asfan.online" target="_blank" rel="noopener">arhiva</a> · <a href="https://harta.asfan.online" target="_blank" rel="noopener">harta</a> · <span id="ver"></span></p>
+</section>
+</main>
+
+<div id="modal" class="modal" hidden><div class="card" id="modal-card"></div></div>
+<script src="i18n.js"></script>
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
