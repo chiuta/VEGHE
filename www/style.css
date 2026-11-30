@@ -6,7 +6,8 @@ html,body{max-width:100%;overflow-x:hidden}
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:radial-gradient(90% 520px at 50% 0,var(--glow),transparent 70%),linear-gradient(var(--bg),var(--bg2) 55%,var(--bg)) fixed;color:var(--tx);font:16px/1.45 var(--font);padding-bottom:env(safe-area-inset-bottom)}
 .top{position:sticky;top:0;z-index:5;background:rgba(3,10,28,.97);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:calc(env(safe-area-inset-top) + 8px) 12px 6px}
-.brand{display:flex;gap:10px;align-items:center}
+.top{display:grid;grid-template-columns:1fr auto;align-items:center;column-gap:8px}.top nav{grid-column:1/-1}.langtop{width:auto;max-width:9.5rem;min-width:0;padding:6px 8px;border-radius:999px;font-size:.85rem}
+.brand{display:flex;gap:10px;align-items:center;min-width:0}
 .brand img{border-radius:9px}
 .brand h1{margin:0;letter-spacing:.2em;font-size:1.1rem;font-weight:900;color:var(--ac)}
 .brand small{display:block;color:var(--mut);font-size:.78rem}

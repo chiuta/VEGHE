@@ -1,5 +1,5 @@
 /* VEGHE service worker: rețea întâi (cu limită de timp), cache ca rezervă offline. Astfel actualizările ajung imediat, iar aplicația rămâne utilizabilă fără semnal. */
-const V = 'veghe-v4';
+const V = 'veghe-v5';
 const FILES = ['./', 'index.html', 'style.css', 'app.js', 'i18n.js', 'config.js', 'manifest.webmanifest', 'icons/icon-192.png', 'icons/icon-512.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(V).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(k => Promise.all(k.filter(x => x !== V).map(x => caches.delete(x)))).then(() => self.clients.claim())); });

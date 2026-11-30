@@ -110,6 +110,10 @@ Risc rezidual (iOS): datele WebView (IndexedDB) pot intra în copiile de rezerv�
 
 Aplicația, site-ul de prezentare și documentația sunt traduse în 27 de limbi: cele 8 de bază, limbile minorităților naționale din România (ucraineană, rusă, bulgară, sârbă, macedoneană, rusină, slovacă, cehă, poloneză, croată, albaneză, greacă, turcă, tătară crimeeană, armeană, idiș, romani) plus esperanto și latină. Idișul se afișează de la dreapta la stânga; limba se detectează și pentru coduri de 3 litere (rmy, rue, crh). Teste: fără depășire orizontală la 320 px în toate cele 27 de limbi. Traducerile nu au fost verificate de vorbitori nativi (cele mai nesigure: rue, crh, yi, rmy, la).
 
+## Versiunea 1.4.1 – meniu de limbă
+
+Meniul de limbă este acum în antet, vizibil pe toate filele (și rămâne și în Setări). Schimbarea limbii nu pierde nimic: câmpurile formularului, fotografiile, filele și rapoartele salvate rămân neschimbate (test: `tests/lang_switch.py`, 27 de limbi, din ambele meniuri).
+
 ## Limite cunoscute
 - Busola telefonului are precizie de ~±10–15° și nu corectează declinația magnetică; câmpurile pot fi editate manual.
 - Link-ul `mailto:` nu poate atașa fișiere; pentru atașamente folosește „Trimite / partajează” și alege aplicația de e-mail.

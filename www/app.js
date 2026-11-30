@@ -1,7 +1,7 @@
 /* VEGHE – raportarea observațiilor ASFAN. Vanilla JS, offline, fără urmărire. */
 (() => {
 'use strict';
-const VERSION = '1.4.0';
+const VERSION = '1.4.1';
 const COUNTIES = ['Alba','Arad','Argeș','Bacău','Bihor','Bistrița-Năsăud','Botoșani','Brăila','Brașov','București','Buzău','Călărași','Caraș-Severin','Cluj','Constanța','Covasna','Dâmbovița','Dolj','Galați','Giurgiu','Gorj','Harghita','Hunedoara','Ialomița','Iași','Ilfov','Maramureș','Mehedinți','Mureș','Neamț','Olt','Prahova','Sălaj','Satu Mare','Sibiu','Suceava','Teleorman','Timiș','Tulcea','Vâlcea','Vaslui','Vrancea'];
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -543,9 +543,12 @@ async function wipeAll() {
 
 /* ---------- init ---------- */
 async function init() {
-  const sel = $('#lang'); Object.entries(LANG_NAMES).forEach(([k, v]) => { const o = document.createElement('option'); o.value = k; o.textContent = v; sel.appendChild(o); });
-  sel.value = lang;
-  sel.onchange = () => { lang = sel.value; LS.set('lang', lang); applyLang(); };
+  const sels = [$('#lang'), $('#lang-top')];   // meniul de limbă din antet și cel din Setări rămân sincronizate
+  sels.forEach(sel => {
+    Object.entries(LANG_NAMES).forEach(([k, v]) => { const o = document.createElement('option'); o.value = k; o.textContent = v; sel.appendChild(o); });
+    sel.value = lang;
+    sel.onchange = () => { if (!hasLang(sel.value)) return; lang = sel.value; LS.set('lang', lang); sels.forEach(x => { x.value = lang; }); applyLang(); };
+  });
   const mailIn = $('#set-mail'), urlIn = $('#set-url');
   mailIn.value = LS.get('mail', CFG.email || ''); urlIn.value = LS.get('url', CFG.endpoint || '');
   mailIn.onchange = e => { const v = e.target.value.trim(); if (v && !validEmail(v)) { alert(t('m_mail_bad')); e.target.value = LS.get('mail', CFG.email || ''); return; } LS.set('mail', v); };

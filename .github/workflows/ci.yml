@@ -20,4 +20,5 @@ jobs:
       - run: pip install playwright pillow pyyaml && python -m playwright install --with-deps chromium
       - run: python tests/e2e.py
       - run: python tests/adversarial.py
+      - run: python tests/lang_switch.py
       - run: python tests/site.py
