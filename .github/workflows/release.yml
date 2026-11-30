@@ -18,7 +18,9 @@ jobs:
         with: { node-version: node, cache: npm }
       - uses: actions/setup-java@v5
         with: { distribution: temurin, java-version: '21' }
-      - uses: android-actions/setup-android@v3
+      # SDK-ul Android e preinstalat pe runner (ANDROID_HOME); doar acceptăm licențele, Gradle descarcă platforma necesară.
+      - name: Acceptă licențele SDK Android
+        run: yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses > /dev/null || true
       - run: npm ci
       - run: node scripts/check.mjs
       - run: npx cap add android
