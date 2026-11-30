@@ -188,11 +188,13 @@ try:
     # ---- 18. build nativ: backup dezactivat, CSP relaxat doar în copia nativă
     w = os.path.join(tmp, 'proj'); os.makedirs(w)
     for f in ['package.json', 'package-lock.json', 'capacitor.config.json']: shutil.copy(os.path.join(ROOT, f), w)
-    shutil.copytree(os.path.join(ROOT, 'www'), os.path.join(w, 'www')); shutil.copytree(os.path.join(ROOT, 'scripts'), os.path.join(w, 'scripts')); shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(w, 'assets'))
+    shutil.copytree(os.path.join(ROOT, 'www'), os.path.join(w, 'www')); shutil.copytree(os.path.join(ROOT, 'native'), os.path.join(w, 'native')); shutil.copytree(os.path.join(ROOT, 'scripts'), os.path.join(w, 'scripts')); shutil.copytree(os.path.join(ROOT, 'assets'), os.path.join(w, 'assets'))
     os.symlink(os.path.join(ROOT, 'node_modules'), os.path.join(w, 'node_modules'))
     subprocess.run(['npx', 'cap', 'add', 'android'], cwd=w, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL); subprocess.run(['node', 'scripts/prepare-native.mjs', 'android'], cwd=w, stdout=subprocess.DEVNULL)
     mf = open(os.path.join(w, 'android/app/src/main/AndroidManifest.xml')).read()
     ok('allowBackup="false"' in mf and 'usesCleartextTraffic="false"' in mf and 'ACCESS_FINE_LOCATION' in mf, 'Android: allowBackup=false, fără cleartext, permisiuni locație')
+    lc = open(os.path.join(w, 'android/app/src/main/res/xml/locales_config.xml'), encoding='utf8').read()
+    ok(lc.count('<locale ') == 27 and 'android:localeConfig="@xml/locales_config"' in mf, 'Android: limba per aplicație, 27 de limbi (locales_config)')
     ok("'unsafe-inline'" in open(os.path.join(w, 'www/index.html')).read() and "'unsafe-inline'" not in open(os.path.join(ROOT, 'www/index.html')).read(), 'CSP relaxat doar în copia de build Android (sursa rămâne strictă)')
 finally:
     srv.terminate(); shutil.rmtree(tmp, ignore_errors=True)

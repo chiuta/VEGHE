@@ -114,6 +114,10 @@ Aplicația, site-ul de prezentare și documentația sunt traduse în 27 de limbi
 
 Meniul de limbă este acum în antet, vizibil pe toate filele (și rămâne și în Setări). Schimbarea limbii nu pierde nimic: câmpurile formularului, fotografiile, filele și rapoartele salvate rămân neschimbate (test: `tests/lang_switch.py`, 27 de limbi, din ambele meniuri).
 
+## Versiunea 1.4.2 – 27 de limbi și în APK/IPA
+
+Aplicația nativă conține cele 27 de limbi (același `www/`). În plus: **Android** – `locales_config.xml` (Android 13+: aplicația apare în Setări → Limbi → Limba aplicațiilor, în toate cele 27 de limbi); **iOS** – `CFBundleLocalizations` și `InfoPlist.strings` pentru textele de permisiuni (locație, cameră, galerie, busolă) în 27 de limbi, înregistrate în proiectul Xcode de `scripts/ios-localize.rb` (gem `xcodeproj`). Textele sunt în `native/permissions.json`. Înregistrarea în Xcode se verifică doar în build-ul de pe macOS.
+
 ## Limite cunoscute
 - Busola telefonului are precizie de ~±10–15° și nu corectează declinația magnetică; câmpurile pot fi editate manual.
 - Link-ul `mailto:` nu poate atașa fișiere; pentru atașamente folosește „Trimite / partajează” și alege aplicația de e-mail.

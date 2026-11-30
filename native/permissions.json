@@ -1,0 +1,164 @@
+{
+ "ro": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE folosește locația ta doar pentru a completa locul observației. Datele rămân pe telefon.",
+  "NSCameraUsageDescription": "VEGHE poate folosi camera pentru a atașa fotografii observației tale.",
+  "NSPhotoLibraryUsageDescription": "VEGHE poate atașa fotografii din galerie raportului tău.",
+  "NSMotionUsageDescription": "VEGHE folosește busola și înclinarea pentru a înregistra direcția și înălțimea observației."
+ },
+ "en": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE uses your location only to fill in where you made the observation. The data stays on your phone.",
+  "NSCameraUsageDescription": "VEGHE can use the camera to attach photos to your observation.",
+  "NSPhotoLibraryUsageDescription": "VEGHE can attach photos from your gallery to your report.",
+  "NSMotionUsageDescription": "VEGHE uses the compass and tilt to record the direction and elevation of the sighting."
+ },
+ "fr": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE utilise votre position uniquement pour indiquer où vous avez fait l'observation. Les données restent sur votre téléphone.",
+  "NSCameraUsageDescription": "VEGHE peut utiliser l'appareil photo pour joindre des photos à votre observation.",
+  "NSPhotoLibraryUsageDescription": "VEGHE peut joindre à votre rapport des photos de votre galerie.",
+  "NSMotionUsageDescription": "VEGHE utilise la boussole et l'inclinaison pour enregistrer la direction et la hauteur de l'observation."
+ },
+ "it": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE usa la tua posizione solo per indicare dove hai fatto l'osservazione. I dati restano sul tuo telefono.",
+  "NSCameraUsageDescription": "VEGHE può usare la fotocamera per allegare foto alla tua osservazione.",
+  "NSPhotoLibraryUsageDescription": "VEGHE può allegare al tuo rapporto foto della tua galleria.",
+  "NSMotionUsageDescription": "VEGHE usa la bussola e l'inclinazione per registrare la direzione e l'altezza dell'avvistamento."
+ },
+ "es": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE usa tu ubicación solo para indicar dónde hiciste la observación. Los datos permanecen en tu teléfono.",
+  "NSCameraUsageDescription": "VEGHE puede usar la cámara para adjuntar fotos a tu observación.",
+  "NSPhotoLibraryUsageDescription": "VEGHE puede adjuntar fotos de tu galería a tu informe.",
+  "NSMotionUsageDescription": "VEGHE usa la brújula y la inclinación para registrar la dirección y la elevación del avistamiento."
+ },
+ "pt": {
+  "NSLocationWhenInUseUsageDescription": "O VEGHE usa a sua localização apenas para indicar onde fez a observação. Os dados ficam no seu telemóvel.",
+  "NSCameraUsageDescription": "O VEGHE pode usar a câmara para anexar fotografias à sua observação.",
+  "NSPhotoLibraryUsageDescription": "O VEGHE pode anexar ao seu relatório fotografias da sua galeria.",
+  "NSMotionUsageDescription": "O VEGHE usa a bússola e a inclinação para registar a direção e a elevação do avistamento."
+ },
+ "de": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE nutzt Ihren Standort nur, um den Ort Ihrer Beobachtung einzutragen. Die Daten bleiben auf Ihrem Telefon.",
+  "NSCameraUsageDescription": "VEGHE kann die Kamera nutzen, um Fotos an Ihre Beobachtung anzuhängen.",
+  "NSPhotoLibraryUsageDescription": "VEGHE kann Fotos aus Ihrer Galerie an Ihren Bericht anhängen.",
+  "NSMotionUsageDescription": "VEGHE nutzt Kompass und Neigung, um Richtung und Höhe der Sichtung zu erfassen."
+ },
+ "hu": {
+  "NSLocationWhenInUseUsageDescription": "A VEGHE a tartózkodási helyedet csak a megfigyelés helyének kitöltésére használja. Az adatok a telefonodon maradnak.",
+  "NSCameraUsageDescription": "A VEGHE használhatja a kamerát, hogy fényképeket csatoljon a megfigyelésedhez.",
+  "NSPhotoLibraryUsageDescription": "A VEGHE csatolhat fényképeket a galériádból a jelentésedhez.",
+  "NSMotionUsageDescription": "A VEGHE az iránytűt és a dőlésszöget használja a megfigyelés irányának és magasságának rögzítésére."
+ },
+ "uk": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE використовує ваше місцезнаходження лише для того, щоб вказати, де ви зробили спостереження. Дані залишаються на вашому телефоні.",
+  "NSCameraUsageDescription": "VEGHE може використовувати камеру, щоб додавати фотографії до вашого спостереження.",
+  "NSPhotoLibraryUsageDescription": "VEGHE може додавати фотографії з вашої галереї до звіту.",
+  "NSMotionUsageDescription": "VEGHE використовує компас і нахил, щоб записати напрямок і висоту спостереження."
+ },
+ "ru": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE использует ваше местоположение только для указания места наблюдения. Данные остаются на вашем телефоне.",
+  "NSCameraUsageDescription": "VEGHE может использовать камеру, чтобы прикреплять фотографии к вашему наблюдению.",
+  "NSPhotoLibraryUsageDescription": "VEGHE может прикреплять к отчёту фотографии из вашей галереи.",
+  "NSMotionUsageDescription": "VEGHE использует компас и наклон, чтобы записать направление и высоту наблюдаемого объекта."
+ },
+ "bg": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE използва местоположението ви само за да попълни къде сте направили наблюдението. Данните остават на телефона ви.",
+  "NSCameraUsageDescription": "VEGHE може да използва камерата, за да прикачва снимки към вашето наблюдение.",
+  "NSPhotoLibraryUsageDescription": "VEGHE може да прикачва снимки от вашата галерия към доклада ви.",
+  "NSMotionUsageDescription": "VEGHE използва компаса и наклона, за да запише посоката и височината на наблюдението."
+ },
+ "sr": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE користи вашу локацију само да попуни где сте направили осматрање. Подаци остају на вашем телефону.",
+  "NSCameraUsageDescription": "VEGHE може да користи камеру да приложе фотографије вашем осматрању.",
+  "NSPhotoLibraryUsageDescription": "VEGHE може да приложи фотографије из ваше галерије вашем извештају.",
+  "NSMotionUsageDescription": "VEGHE користи компас и нагиб да забележи правац и висину осматрања."
+ },
+ "mk": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE ја користи вашата локација само за да пополни каде сте го направиле набљудувањето. Податоците остануваат на вашиот телефон.",
+  "NSCameraUsageDescription": "VEGHE може да ја користи камерата за да приложува фотографии кон вашето набљудување.",
+  "NSPhotoLibraryUsageDescription": "VEGHE може да приложува фотографии од вашата галерија кон вашиот извештај.",
+  "NSMotionUsageDescription": "VEGHE го користи компасот и наклонот за да ги запише насоката и висината на набљудувањето."
+ },
+ "rue": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE хаснує вашу локацію лем про выповненя места споглядованя. Дати остануть на вашім телефонї.",
+  "NSCameraUsageDescription": "VEGHE може хасновати камеру, вчім быв придав фотографії ку вашому споглядованю.",
+  "NSPhotoLibraryUsageDescription": "VEGHE може придати фотографії з вашой ґалерії ку вашому звіту.",
+  "NSMotionUsageDescription": "VEGHE хаснує компас і нахил про записаня напрямку і высоты споглядованя."
+ },
+ "sk": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE používa vašu polohu iba na vyplnenie miesta pozorovania. Údaje zostávajú vo vašom telefóne.",
+  "NSCameraUsageDescription": "VEGHE môže použiť fotoaparát na pripojenie fotografií k vášmu pozorovaniu.",
+  "NSPhotoLibraryUsageDescription": "VEGHE môže k vášmu hláseniu pripojiť fotografie z vašej galérie.",
+  "NSMotionUsageDescription": "VEGHE používa kompas a sklon na zaznamenanie smeru a výšky pozorovania."
+ },
+ "cs": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE používá vaši polohu pouze k vyplnění místa pozorování. Data zůstávají ve vašem telefonu.",
+  "NSCameraUsageDescription": "VEGHE může používat fotoaparát k připojení fotografií k vašemu pozorování.",
+  "NSPhotoLibraryUsageDescription": "VEGHE může k vašemu hlášení připojit fotografie z vaší galerie.",
+  "NSMotionUsageDescription": "VEGHE používá kompas a náklon k zaznamenání směru a výšky pozorování."
+ },
+ "pl": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE używa Twojej lokalizacji tylko do uzupełnienia miejsca obserwacji. Dane pozostają na Twoim telefonie.",
+  "NSCameraUsageDescription": "VEGHE może używać aparatu, aby dołączać zdjęcia do Twojej obserwacji.",
+  "NSPhotoLibraryUsageDescription": "VEGHE może dołączać zdjęcia z Twojej galerii do zgłoszenia.",
+  "NSMotionUsageDescription": "VEGHE używa kompasu i nachylenia do zapisania kierunku i wysokości obserwacji."
+ },
+ "hr": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE koristi vašu lokaciju samo za unos mjesta opažanja. Podaci ostaju na vašem telefonu.",
+  "NSCameraUsageDescription": "VEGHE može koristiti kameru za prilaganje fotografija vašem opažanju.",
+  "NSPhotoLibraryUsageDescription": "VEGHE može priložiti fotografije iz vaše galerije vašem izvješću.",
+  "NSMotionUsageDescription": "VEGHE koristi kompas i nagib za bilježenje smjera i visine opažanja."
+ },
+ "sq": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE e përdor vendndodhjen tuaj vetëm për të plotësuar ku e bëtë vëzhgimin. Të dhënat mbeten në telefonin tuaj.",
+  "NSCameraUsageDescription": "VEGHE mund ta përdorë kamerën për të bashkëngjitur fotografi në vëzhgimin tuaj.",
+  "NSPhotoLibraryUsageDescription": "VEGHE mund të bashkëngjitë fotografi nga galeria juaj në raportin tuaj.",
+  "NSMotionUsageDescription": "VEGHE përdor busullën dhe pjerrësinë për të regjistruar drejtimin dhe lartësinë e vëzhgimit."
+ },
+ "el": {
+  "NSLocationWhenInUseUsageDescription": "Το VEGHE χρησιμοποιεί την τοποθεσία σας μόνο για να συμπληρώσει πού κάνατε την παρατήρηση. Τα δεδομένα παραμένουν στο τηλέφωνό σας.",
+  "NSCameraUsageDescription": "Το VEGHE μπορεί να χρησιμοποιήσει την κάμερα για να επισυνάψει φωτογραφίες στην παρατήρησή σας.",
+  "NSPhotoLibraryUsageDescription": "Το VEGHE μπορεί να επισυνάψει φωτογραφίες από τη συλλογή σας στην αναφορά σας.",
+  "NSMotionUsageDescription": "Το VEGHE χρησιμοποιεί την πυξίδα και την κλίση για να καταγράψει την κατεύθυνση και το ύψος της παρατήρησης."
+ },
+ "tr": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE, konumunuzu yalnızca gözlemi nerede yaptığınızı doldurmak için kullanır. Veriler telefonunuzda kalır.",
+  "NSCameraUsageDescription": "VEGHE, gözleminize fotoğraf eklemek için kamerayı kullanabilir.",
+  "NSPhotoLibraryUsageDescription": "VEGHE, galerinizdeki fotoğrafları raporunuza ekleyebilir.",
+  "NSMotionUsageDescription": "VEGHE, gözlemin yönünü ve yüksekliğini kaydetmek için pusulayı ve eğimi kullanır."
+ },
+ "crh": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE, mekânıñıznı yalnız közetüvni qayda yapqanıñıznı toldurmaq içün qullana. Malümat telefonıñızda qala.",
+  "NSCameraUsageDescription": "VEGHE, közetüviñizge fotoizlerni ilâve etmek içün kamerani qullanabilir.",
+  "NSPhotoLibraryUsageDescription": "VEGHE, galereyañızdaki fotoizlerni raporıñızğa ilâve ete bilir.",
+  "NSMotionUsageDescription": "VEGHE, közetüvniñ yönelişini ve yüksekligini yazmaq içün pusulanı ve eğimni qullana."
+ },
+ "hy": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE-ն օգտագործում է ձեր տեղադրությունը միայն դիտարկման վայրը լրացնելու համար։ Տվյալները մնում են ձեր հեռախոսում։",
+  "NSCameraUsageDescription": "VEGHE-ը կարող է օգտագործել տեսախցիկը՝ ձեր դիտարկմանը լուսանկարներ կցելու համար։",
+  "NSPhotoLibraryUsageDescription": "VEGHE-ը կարող է ձեր պատկերասրահից լուսանկարներ կցել ձեր հաշվետվությանը։",
+  "NSMotionUsageDescription": "VEGHE-ն օգտագործում է կողմնացույցը և թեքությունը՝ դիտարկման ուղղությունն ու բարձրությունը գրանցելու համար։"
+ },
+ "yi": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE ניצט דײַן אָרט נאָר צו אָנפֿילן װוּ דו האָסט געמאַכט די באַמערקונג. די דאַטן בלײַבן אױף דײַן טעלעפֿאָן.",
+  "NSCameraUsageDescription": "VEGHE קען ניצן די קאַמעראַ כּדי צוצולײגן בילדער צו דײַן באַמערקונג.",
+  "NSPhotoLibraryUsageDescription": "VEGHE קען צולײגן בילדער פֿון דײַן גאַלעריע צו דײַן באַריכט.",
+  "NSMotionUsageDescription": "VEGHE ניצט דעם קאָמפּאַס און די נײגונג כּדי צו פֿאַרשרײַבן די ריכטונג און הײך פֿון דער באַמערקונג."
+ },
+ "rmy": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE use tut le than numa te bharel kaj kerdan o dikhipe. O datenca ristan ando telefono.",
+  "NSCameraUsageDescription": "VEGHE šaj use e kamera te čhivel fotografie ko dikhipe.",
+  "NSPhotoLibraryUsageDescription": "VEGHE šaj te čhivel fotografie andar ti galerija ko raporto.",
+  "NSMotionUsageDescription": "VEGHE use e busola thaj e kriva te ramol o drom thaj o učipen le dikhipeskero."
+ },
+ "eo": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE uzas vian lokon nur por plenigi kie vi faris la observon. La datumoj restas en via telefono.",
+  "NSCameraUsageDescription": "VEGHE povas uzi la kameraon por aldoni fotojn al via observo.",
+  "NSPhotoLibraryUsageDescription": "VEGHE povas aldoni fotojn el via galerio al via raporto.",
+  "NSMotionUsageDescription": "VEGHE uzas la kompason kaj la klinon por registri la direkton kaj altecon de la observo."
+ },
+ "la": {
+  "NSLocationWhenInUseUsageDescription": "VEGHE locum tuum tantum adhibet ut ubi observationem fecisti compleat. Data in telephono tuo manent.",
+  "NSCameraUsageDescription": "VEGHE camera uti potest ut imagines observationi tuae adiungat.",
+  "NSPhotoLibraryUsageDescription": "VEGHE imagines ex pinacotheca tua relationi tuae adiungere potest.",
+  "NSMotionUsageDescription": "VEGHE pyxide nautica et inclinatione utitur ut directionem et altitudinem observationis notet."
+ }
+}

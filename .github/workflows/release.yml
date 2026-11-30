@@ -67,6 +67,7 @@ jobs:
       - run: npm ci
       - run: npx cap add ios
       - run: npm run assets
+      - run: gem install xcodeproj --no-document   # înregistrează cele 27 de limbi (InfoPlist.strings) în proiectul Xcode
       - run: node scripts/prepare-native.mjs ios
       - run: npx cap sync ios
       - name: Build (fără semnare) și împachetare IPA
