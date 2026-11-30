@@ -1,5 +1,7 @@
 # VEGHE — raportarea observațiilor ASFAN
 
+**Română** · [English](docs/README.en.md) · [Français](docs/README.fr.md) · [Italiano](docs/README.it.md) · [Español](docs/README.es.md) · [Português](docs/README.pt.md) · [Deutsch](docs/README.de.md) · [Magyar](docs/README.hu.md) · [Українська](docs/README.uk.md) · [Русский](docs/README.ru.md) · [Български](docs/README.bg.md) · [Српски](docs/README.sr.md) · [Македонски](docs/README.mk.md) · [Русиньскый](docs/README.rue.md) · [Slovenčina](docs/README.sk.md) · [Čeština](docs/README.cs.md) · [Polski](docs/README.pl.md) · [Hrvatski](docs/README.hr.md) · [Shqip](docs/README.sq.md) · [Ελληνικά](docs/README.el.md) · [Türkçe](docs/README.tr.md) · [Qırımtatarca](docs/README.crh.md) · [Հայերեն](docs/README.hy.md) · [ייִדיש](docs/README.yi.md) · [Romani čhib](docs/README.rmy.md) · [Esperanto](docs/README.eo.md) · [Latina](docs/README.la.md)
+
 Aplicație gratuită, open source și fără urmărire (trade-free) cu care oricine poate raporta o observație (UAP/OZN) către ASFAN: **când, unde, ce, în ce direcție, cu ce dovezi**.
 
 Același cod (`www/`) este:
@@ -18,7 +20,7 @@ Același cod (`www/`) este:
 - Trimitere: meniul de partajare al telefonului (raport HTML + JSON + fotografii ca atașamente), e-mail către ASFAN, opțional POST JSON către un URL propriu.
 - **Export ASFAN (CSV)**: exact cele 27 de coloane din `BAZA_DE_DATE` (în aceeași ordine), urmate de coloane suplimentare (anonimat, formă, culoare, coordonate, azimut/înălțime…). **Import** JSON sau CSV (același format; tolerant la date parțiale, ore aproximative, durate în text, județ/localitate amestecate). Celulele care încep cu `=`, `+`, `-`, `@` sunt neutralizate împotriva injecției de formule în Excel.
 - Precizia coordonatelor din export poate fi redusă (~1 km / ~10 km) pentru confidențialitate.
-- 8 limbi: ro, en, fr, it, es, pt, de, hu.
+- 27 de limbi (aplicație, site și documentație în `docs/`): ro, en, fr, it, es, pt, de, hu, uk, ru, bg, sr, mk, rue, sk, cs, pl, hr, sq, el, tr, crh, hy, yi (de la dreapta la stânga), rmy, eo, la. Traducerile noi sunt făcute cu ajutor automat și nu au fost verificate de vorbitori nativi – corecturile sunt binevenite.
 
 ## Date reale ASFAN (privat – nu se publică)
 Registrele ASFAN (xlsx) conțin date personale ale martorilor. Ele **nu fac parte din repo** (`private/` este în `.gitignore`).
@@ -103,6 +105,10 @@ Reparat: limba falsificată în `localStorage` (`__proto__`, `constructor`…) s
 Reparat: fotografiile din ciornă se pierdeau când aplicația era oprită/reîncărcată (se păstra doar textul) – acum se salvează local în IndexedDB (înregistrare rezervată `__draft__`, invizibilă în listă/export, ștearsă la salvare sau „Șterge toate datele”; un import cu acest id primește alt id). Verificat: toate fișierele din service worker și manifest există, patch-urile native sunt idempotente și valide (plist/manifest), imagini de 108 MP și fișiere de 30 MB sunt tratate fără blocaj.
 
 Risc rezidual (iOS): datele WebView (IndexedDB) pot intra în copiile de rezervă iCloud ale dispozitivului; excluderea necesită cod nativ și nu a fost testată aici. Pe Android backup-ul este dezactivat.
+
+## Versiunea 1.4.0 – 27 de limbi
+
+Aplicația, site-ul de prezentare și documentația sunt traduse în 27 de limbi: cele 8 de bază, limbile minorităților naționale din România (ucraineană, rusă, bulgară, sârbă, macedoneană, rusină, slovacă, cehă, poloneză, croată, albaneză, greacă, turcă, tătară crimeeană, armeană, idiș, romani) plus esperanto și latină. Idișul se afișează de la dreapta la stânga; limba se detectează și pentru coduri de 3 litere (rmy, rue, crh). Teste: fără depășire orizontală la 320 px în toate cele 27 de limbi. Traducerile nu au fost verificate de vorbitori nativi (cele mai nesigure: rue, crh, yi, rmy, la).
 
 ## Limite cunoscute
 - Busola telefonului are precizie de ~±10–15° și nu corectează declinația magnetică; câmpurile pot fi editate manual.

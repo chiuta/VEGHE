@@ -1,4 +1,5 @@
 """Teste site de prezentare: python3 tests/site.py  (CHROME=/calea/chrome opțional; necesită npm i pentru axe-core)"""
+LANGS27 = ['ro','en','fr','it','es','pt','de','hu','uk','ru','bg','sr','mk','rue','sk','cs','pl','hr','sq','el','tr','crh','hy','yi','rmy','eo','la']
 import os, sys, time, subprocess, shutil, tempfile, re, json
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -15,7 +16,7 @@ BASE = 'http://localhost:8091/veghe/'
 try:
     with sync_playwright() as p:
         b = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox'])
-        for lang in ['ro', 'en', 'fr', 'it', 'es', 'pt', 'de', 'hu']:
+        for lang in LANGS27:
             c = b.new_context(viewport={'width': 320, 'height': 700}, locale=lang); pg = c.new_page(); errs = []; ext = []
             pg.on('pageerror', lambda e: errs.append(str(e))); pg.on('request', lambda r: ext.append(r.url) if not r.url.startswith('http://localhost:8091') and not r.url.startswith('data:') else None)
             pg.add_init_script("window.__csp=[];document.addEventListener('securitypolicyviolation',e=>window.__csp.push(e.violatedDirective))")

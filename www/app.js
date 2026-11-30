@@ -1,7 +1,7 @@
 /* VEGHE – raportarea observațiilor ASFAN. Vanilla JS, offline, fără urmărire. */
 (() => {
 'use strict';
-const VERSION = '1.3.4';
+const VERSION = '1.4.0';
 const COUNTIES = ['Alba','Arad','Argeș','Bacău','Bihor','Bistrița-Năsăud','Botoșani','Brăila','Brașov','București','Buzău','Călărași','Caraș-Severin','Cluj','Constanța','Covasna','Dâmbovița','Dolj','Galați','Giurgiu','Gorj','Harghita','Hunedoara','Ialomița','Iași','Ilfov','Maramureș','Mehedinți','Mureș','Neamț','Olt','Prahova','Sălaj','Satu Mare','Sibiu','Suceava','Teleorman','Timiș','Tulcea','Vâlcea','Vaslui','Vrancea'];
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -17,7 +17,7 @@ const LS = {
 /* ---------- i18n ---------- */
 let lang = LS.get('lang', null);
 const hasLang = l => typeof l === 'string' && Object.prototype.hasOwnProperty.call(I18N, l);   // nu accepta __proto__/constructor din stocare
-if (!hasLang(lang)) { const n = (navigator.language || 'ro').slice(0, 2).toLowerCase(); lang = hasLang(n) ? n : 'ro'; }
+if (!hasLang(lang)) { const n = (navigator.language || 'ro').split('-')[0].toLowerCase(); lang = hasLang(n) ? n : 'ro'; }
 const t = (k, ...a) => { let s = (I18N[lang] && I18N[lang][k]) || I18N.en[k] || k; a.forEach((v, i) => { s = s.split('{' + i + '}').join(String(v)); }); return s; };   // fără modele speciale $& din replace()
 
 function buildOptions() {
@@ -37,7 +37,7 @@ function buildOptions() {
   });
 }
 function applyLang() {
-  document.documentElement.lang = lang;
+  document.documentElement.lang = lang; document.documentElement.dir = lang === 'yi' ? 'rtl' : 'ltr';
   $$('[data-i18n]').forEach(e => { e.textContent = t(e.dataset.i18n); });
   $$('[data-ph]').forEach(e => { e.placeholder = t(e.dataset.ph); });
   $$('[data-aria]').forEach(e => { e.setAttribute('aria-label', t(e.dataset.aria)); });

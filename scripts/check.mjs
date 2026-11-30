@@ -33,7 +33,7 @@ for (const f of ['app.js', 'i18n.js', 'sw.js', 'config.js']) { try { new vm.Scri
   const sh = readFileSync(new URL('../site/index.html', import.meta.url), 'utf8'), sj = readFileSync(new URL('../site/site.js', import.meta.url), 'utf8');
   const T = vm.runInNewContext('(' + sj.match(/var T = (\{[\s\S]*?\n  \});\n  var sel/)[1] + ')');
   const L = Object.keys(T), ref = new Set(Object.keys(T.ro));
-  if (L.length !== 8) { console.error('site: trebuie 8 limbi, sunt ' + L.length); bad++; }
+  if (L.length !== 27) { console.error('site: trebuie 27 de limbi, sunt ' + L.length); bad++; }
   for (const l of L) { for (const k of ref) if (!(k in T[l])) { console.error(`site: ${l} fără cheia ${k}`); bad++; } for (const k of Object.keys(T[l])) if (!ref.has(k)) { console.error(`site: ${l} cheie în plus ${k}`); bad++; } }
   for (const m of sh.matchAll(/data-i18n="([a-z0-9_]+)"/g)) if (!ref.has(m[1])) { console.error('site: cheie nedefinită ' + m[1]); bad++; }
   if (!/Content-Security-Policy/.test(sh) || /<script(?![^>]*\bsrc=)/i.test(sh) || /\son\w+\s*=\s*["']/i.test(sh)) { console.error('site: CSP lipsă sau script/handler inline'); bad++; }

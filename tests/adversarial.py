@@ -1,4 +1,5 @@
 """Teste adversariale VEGHE (Playwright). Rulează: python3 tests/adversarial.py   (CHROME=/calea/spre/chrome opțional)"""
+LANGS27 = ['ro','en','fr','it','es','pt','de','hu','uk','ru','bg','sr','mk','rue','sk','cs','pl','hr','sq','el','tr','crh','hy','yi','rmy','eo','la']
 import os, sys, json, time, subprocess, shutil, tempfile, re
 from playwright.sync_api import sync_playwright
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -123,7 +124,7 @@ try:
         p3.fill('[name=date]', '2024-05-05'); p3.fill('[name=desc]', 'x'); p3.click('#f button.primary'); p3.wait_for_timeout(300)
         ok(not e3 and ('stocarea' in p3.inner_text('#msg') or 'storage' in p3.inner_text('#msg')), f'IndexedDB blocat: mesaj clar, fără erori ({e3[:1]}) {p3.inner_text("#msg")[:40]}'); c3.close()
         # (16c) fără depășire orizontală la 320 px, în fiecare limbă
-        for lang in ['ro', 'en', 'fr', 'it', 'es', 'pt', 'de', 'hu']:
+        for lang in LANGS27:
             c4 = b.new_context(viewport={'width': 320, 'height': 640}); p4 = c4.new_page(); p4.goto(URL); p4.evaluate("l=>localStorage.setItem('veghe.lang',JSON.stringify(l))", lang); p4.reload(); p4.wait_for_timeout(250)
             p4.evaluate("__veghe.storeImported([{date:'2024-01-01',desc:'x',place:'Bucuresti, Sectorul 1, o locatie cu nume foarte lung'}])"); w = []
             for tab in ['new', 'list', 'guide', 'set']:
