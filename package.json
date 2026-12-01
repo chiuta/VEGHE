@@ -1,6 +1,6 @@
 {
   "name": "veghe",
-  "version": "1.4.2",
+  "version": "1.4.3",
   "description": "VEGHE – raportarea observațiilor ASFAN (site GitHub Pages + aplicații Android/iOS)",
   "private": true,
   "type": "module",

@@ -118,6 +118,10 @@ Meniul de limbă este acum în antet, vizibil pe toate filele (și rămâne și 
 
 Aplicația nativă conține cele 27 de limbi (același `www/`). În plus: **Android** – `locales_config.xml` (Android 13+: aplicația apare în Setări → Limbi → Limba aplicațiilor, în toate cele 27 de limbi); **iOS** – `CFBundleLocalizations` și `InfoPlist.strings` pentru textele de permisiuni (locație, cameră, galerie, busolă) în 27 de limbi, înregistrate în proiectul Xcode de `scripts/ios-localize.rb` (gem `xcodeproj`). Textele sunt în `native/permissions.json`. Înregistrarea în Xcode se verifică doar în build-ul de pe macOS.
 
+## Versiunea 1.4.3
+
+La „Mișcare” s-a adăugat opțiunea **Altceva** (în toate cele 27 de limbi).
+
 ## Limite cunoscute
 - Busola telefonului are precizie de ~±10–15° și nu corectează declinația magnetică; câmpurile pot fi editate manual.
 - Link-ul `mailto:` nu poate atașa fișiere; pentru atașamente folosește „Trimite / partajează” și alege aplicația de e-mail.
