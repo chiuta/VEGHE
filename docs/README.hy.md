@@ -38,4 +38,4 @@ npm run serve     # http://localhost:8080
 - Բնօրինակ լուսանկարները (EXIF-ով) պահեք առանձին։
 
 ## Արտոնագիր
-Apache-2.0։
+MIT։
