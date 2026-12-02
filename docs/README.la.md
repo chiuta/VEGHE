@@ -38,4 +38,4 @@ Projecta `android/` et `ios/` generantur (non versionantur); vide README princip
 - Photographias primas (cum EXIF) seorsum serva.
 
 ## Licentia
-MIT.
+Apache-2.0.

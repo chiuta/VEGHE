@@ -38,4 +38,4 @@ I progetti `android/` e `ios/` sono generati (non versionati); vedi il README pr
 - Conserva separatamente le foto originali (con EXIF).
 
 ## Licenza
-MIT.
+Apache-2.0.

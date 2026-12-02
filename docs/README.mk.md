@@ -38,4 +38,4 @@ npm run serve     # http://localhost:8080
 - Чувајте ги оригиналните фотографии (со EXIF) посебно.
 
 ## Лиценца
-MIT.
+Apache-2.0.

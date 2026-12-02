@@ -38,4 +38,4 @@ Projekty `android/` i `ios/` są generowane (nie są wersjonowane); pełne kroki
 - Oryginalne zdjęcia (z EXIF) przechowuj osobno.
 
 ## Licencja
-MIT.
+Apache-2.0.

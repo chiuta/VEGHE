@@ -38,4 +38,4 @@ npm run serve     # http://localhost:8080
 - Κρατήστε χωριστά τις αρχικές φωτογραφίες (με EXIF).
 
 ## Άδεια
-MIT.
+Apache-2.0.

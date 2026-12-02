@@ -38,4 +38,4 @@ Die Projekte `android/` und `ios/` werden generiert (nicht versioniert); alle Bu
 - Bewahren Sie die Originalfotos (mit EXIF) getrennt auf.
 
 ## Lizenz
-MIT.
+Apache-2.0.

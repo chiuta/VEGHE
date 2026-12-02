@@ -38,4 +38,4 @@ The `android/` and `ios/` projects are generated (not versioned); see the main R
 - Keep the original photos (with EXIF) separately.
 
 ## License
-MIT.
+Apache-2.0.

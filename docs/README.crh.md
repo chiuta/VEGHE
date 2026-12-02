@@ -38,4 +38,4 @@ npm run serve     # http://localhost:8080
 - Asıl fotoğraflarnı (EXIF ile bile) ayrıca saqlañız.
 
 ## Lisenziya
-MIT.
+Apache-2.0.

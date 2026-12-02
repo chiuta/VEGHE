@@ -4,7 +4,7 @@
   "description": "VEGHE – raportarea observațiilor ASFAN (site GitHub Pages + aplicații Android/iOS)",
   "private": true,
   "type": "module",
-  "license": "MIT",
+  "license": "Apache-2.0",
   "engines": {
     "node": ">=24"
   },

@@ -38,4 +38,4 @@ Projekti `android/` i `ios/` generiraju se (nisu verzionirani); potpune korake i
 - Izvorne fotografije (s EXIF-om) čuvajte zasebno.
 
 ## Licencija
-MIT.
+Apache-2.0.

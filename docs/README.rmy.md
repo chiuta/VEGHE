@@ -38,4 +38,4 @@ O projekti `android/` thaj `ios/` kerdon korkoro (na versionisardon); dikh o bar
 - Ačhar o originali fotografiji (e EXIF-esa) aver than.
 
 ## Licenca
-MIT.
+Apache-2.0.

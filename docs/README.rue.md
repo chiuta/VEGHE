@@ -38,4 +38,4 @@ npm run serve     # http://localhost:8080
 - Оріґінальны фотоґрафії (з EXIF) заховайте окремо.
 
 ## Ліценція
-MIT.
+Apache-2.0.

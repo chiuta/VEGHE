@@ -38,4 +38,4 @@ Projektet `android/` dhe `ios/` gjenerohen (nuk versionohen); hapat e plotë të
 - Fotografitë origjinale (me EXIF) ruaji veçmas.
 
 ## Licenca
-MIT.
+Apache-2.0.

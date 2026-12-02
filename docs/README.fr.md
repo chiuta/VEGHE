@@ -38,4 +38,4 @@ Les projets `android/` et `ios/` sont générés (non versionnés) ; voir le REA
 - Conservez séparément les photos originales (avec EXIF).
 
 ## Licence
-MIT.
+Apache-2.0.

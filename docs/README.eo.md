@@ -38,4 +38,4 @@ La projektoj `android/` kaj `ios/` estas generataj (ne versiokontrolataj); vidu 
 - Konservu la originalajn fotojn (kun EXIF) aparte.
 
 ## Permesilo
-MIT.
+Apache-2.0.

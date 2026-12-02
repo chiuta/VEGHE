@@ -38,4 +38,4 @@ Los proyectos `android/` e `ios/` se generan (no se versionan); consulta el READ
 - Conserva por separado las fotos originales (con EXIF).
 
 ## Licencia
-MIT.
+Apache-2.0.

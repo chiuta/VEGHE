@@ -129,4 +129,4 @@ La „Mișcare” s-a adăugat opțiunea **Altceva** (în toate cele 27 de limbi
 - Workflow-urile folosesc `ubuntu-26.04` și Node.js cel mai recent; dacă eticheta runner-ului nu e încă disponibilă în contul tău, schimb-o în `ubuntu-latest`.
 
 ## Licență
-MIT.
+Apache-2.0.

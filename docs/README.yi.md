@@ -38,4 +38,4 @@ npm run serve     # http://localhost:8080
 - היט די אָריגינעלע פֿאָטאָס (מיט EXIF) באַזונדער.
 
 ## ליצענץ
-MIT.
+Apache-2.0.

@@ -38,4 +38,4 @@ Az `android/` és az `ios/` projekt generált (nincs verziókezelve); a teljes b
 - Az eredeti fényképeket (EXIF-fel) őrizd meg külön.
 
 ## Licenc
-MIT.
+Apache-2.0.
