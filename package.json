@@ -26,5 +26,8 @@
     "@capacitor/assets": "^4.0.0",
     "@capacitor/cli": "^9.0.0",
     "axe-core": "^4.14.1"
+  },
+  "overrides": {
+    "tar": "^8.1.8"
   }
 }
