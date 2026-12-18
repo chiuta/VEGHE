@@ -16,7 +16,7 @@ jobs:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with: { node-version: node, cache: npm }
-      - uses: actions/setup-java@v5
+      - uses: actions/setup-java@v6
         with: { distribution: temurin, java-version: '21' }
       # SDK-ul Android e preinstalat pe runner (ANDROID_HOME); doar acceptăm licențele, Gradle descarcă platforma necesară.
       - name: Acceptă licențele SDK Android
