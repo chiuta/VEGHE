@@ -16,7 +16,7 @@
     "native:ios": "node scripts/prepare-native.mjs ios"
   },
   "dependencies": {
-    "@capacitor/android": "^9.0.0",
+    "@capacitor/android": "^9.2.0",
     "@capacitor/core": "^9.0.0",
     "@capacitor/filesystem": "^8.1.6",
     "@capacitor/ios": "^9.0.0",
