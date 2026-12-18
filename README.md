@@ -130,3 +130,7 @@ La „Mișcare” s-a adăugat opțiunea **Altceva** (în toate cele 27 de limbi
 
 ## Licență
 Apache-2.0.
+
+## Calitate și securitate
+
+Verificare locală: `node scripts/check.mjs` — OK (27 limbi, 213 chei, 211 folosite). Raportarea vulnerabilităților: [SECURITY.md](SECURITY.md). Actualizări de dependențe: Dependabot (npm, GitHub Actions).
