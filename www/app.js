@@ -189,17 +189,45 @@ async function readText(file) {
   const buf = await file.arrayBuffer();
   try { return new TextDecoder('utf-8', { fatal: true }).decode(buf); } catch { return new TextDecoder('windows-1250').decode(buf).replace(/[şţŞŢ]/g, c => ({ 'ş': 'ș', 'ţ': 'ț', 'Ş': 'Ș', 'Ţ': 'Ț' })[c]); }   // cedilă → virgulă (ortografia corectă)
 }
-async function storeImported(list) {
+// La reimport se preiau doar valorile aduse efectiv de fișier; restul raportului local (foto, coordonate precise, câmpuri absente din CSV) rămâne.
+const csvRows = new WeakSet();
+function mergeImported(ex, raw, r) {
+  const same = (a, b) => JSON.stringify(a) === JSON.stringify(b), empty = v => v == null || v === '' || (Array.isArray(v) && !v.length);
+  const csv = csvRows.has(raw); let back, none;
+  if (csv) {   // ce ar fi citit importul din exportul raportului local, respectiv dintr-un rând gol
+    const H = ASFAN_COLS.concat(ASFAN_EXTRA);
+    back = sanitizeReport(rowToReport(H, asfanRow(ex).map(v => v == null ? '' : String(v)))); none = sanitizeReport(rowToReport(H, []));
+  }
+  const out = Object.assign({}, ex);
+  for (const k of Object.keys(blank())) {
+    if (k === 'id' || k === 'createdAt' || k === 'shared' || (!csv && !Object.prototype.hasOwnProperty.call(raw, k))) continue;
+    const v = r[k];
+    if (csv ? same(v, back[k]) || same(v, none[k]) : empty(v) && !empty(ex[k])) continue;
+    if (!csv && (k === 'lat' || k === 'lon') && ex[k] != null && Math.abs(ex[k] - v) < 0.06) continue;   // export cu coordonate rotunjite
+    if (k === 'media' && !v.length) continue;
+    out[k] = v;
+  }
+  return out;
+}
+async function storeImported(list, ask) {
   const all = await DB.all(), byId = new Map(all.map(x => [x.id, x])), byFp = new Map(all.map(x => [fp(x), x]));
-  let n = 0;
+  const fresh = [], upd = new Map();
   for (const raw of list) {
     let r; try { r = sanitizeReport(raw); } catch { continue; }
     if (!(r.desc || r.place || (r.date && Object.prototype.hasOwnProperty.call(raw, 'date')))) continue;   // înregistrare goală → ignorată
     const ex = byId.get(r.id) || byFp.get(fp(r));              // aceleași date importate din nou → actualizare, nu duplicat
-    if (ex) { r.id = ex.id; r.createdAt = ex.createdAt; }
-    r.updatedAt = new Date().toISOString(); await DB.put(r); byId.set(r.id, r); byFp.set(fp(r), r); n++;
+    if (ex) {
+      if (!csvRows.has(raw) && typeof raw.updatedAt === 'string' && ex.updatedAt > raw.updatedAt) continue;   // copie mai veche decât cea locală
+      const m = mergeImported(ex, raw, r);
+      if (JSON.stringify(m) === JSON.stringify(ex)) continue;
+      r = m;
+    }
+    r.updatedAt = (!ex && r.updatedAt) || new Date().toISOString(); byId.set(r.id, r); byFp.set(fp(r), r);
+    if (ex && !fresh.includes(ex)) upd.set(r.id, r); else { const i = fresh.indexOf(ex); if (i < 0) fresh.push(r); else fresh[i] = r; }
   }
-  return n;
+  const put = fresh.concat(upd.size && (!ask || ask(upd.size)) ? [...upd.values()] : []);
+  for (const r of put) await DB.put(r);
+  return put.length;
 }
 
 function fillForm(r) {
@@ -436,6 +464,7 @@ function rowToReport(H, row) {
   if (notes.length) r.more = [r.more, ...notes].filter(Boolean).join('\n');
   r.imported = true; r.shared = true; r.updatedAt = new Date().toISOString();
   if (/^[\w.-]{1,64}$/.test(g['id veghe'] || '')) r.id = g['id veghe'];
+  csvRows.add(r);
   return r;
 }
 function importCsvText(text) {
@@ -605,7 +634,7 @@ async function init() {
         const txt = await readText(file); let list;
         if (/\.csv$/i.test(file.name) || !/^\s*[\[{]/.test(txt)) list = importCsvText(txt);
         else { const j = JSON.parse(txt); list = (Array.isArray(j) ? j : [j]).filter(o => o && typeof o === 'object').slice(0, 5000); }
-        n += await storeImported(list);
+        n += await storeImported(list, k => confirm(t('m_upd_q', k)));
       } catch { /* fișier ilizibil */ }
     }
     e.target.value = ''; alert(t('m_imported', n)); renderList();
